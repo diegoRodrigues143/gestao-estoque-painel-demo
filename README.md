@@ -3,7 +3,7 @@
 > **Projeto demonstrativo de portfólio.** O "Empório Serra Azul", os produtos, as pessoas e todos os números são **fictícios**,
 > gerados por código (`src/lib/demo.ts`). Não é um trabalho feito para cliente.
 
-**Demonstração online:** _ainda não publicada_ (contas de teste na própria tela de login)
+**Demonstração online:** https://gestao-estoque-dusky.vercel.app (contas de teste na própria tela de login)
 
 Sistema web para uma loja pequena controlar o estoque e acompanhar as vendas:
 
@@ -51,9 +51,15 @@ cria o banco na pasta temporária e o preenche com os dados fictícios sempre qu
 O visitante pode testar tudo (cadastrar, movimentar, arquivar), e os dados voltam ao estado inicial sozinhos.
 A tela de login avisa isso.
 
+Como a Vercel pode atender cada página com uma instância diferente (cada uma com o próprio banco temporário), nesse
+modo a sessão fica num cookie assinado (HMAC) em vez da tabela `sessoes`. Pelo mesmo motivo, algo cadastrado por um
+visitante pode não aparecer numa página servida por outra instância: é uma limitação da demonstração, não do sistema.
+
 1. Importe o repositório em [vercel.com/new](https://vercel.com/new) (framework detectado: Next.js).
 2. Node.js 24 ou mais novo (já declarado em `package.json`, `engines`): necessário para o `node:sqlite`.
-3. Publique. Nenhuma variável de ambiente é necessária.
+3. Opcional: defina `SESSAO_SEGREDO` (texto aleatório longo) para assinar o cookie. Sem ela vale um segredo fixo,
+   aceitável só porque as contas da demonstração são públicas.
+4. Publique.
 
 Para testar o modo online na sua máquina: `npm run build && DEMO_EFEMERO=1 COOKIE_INSEGURO=1 npm start`.
 Para um cliente real, o modo efêmero não serve: troca-se o SQLite por PostgreSQL (Neon, Supabase) ou hospeda-se num
